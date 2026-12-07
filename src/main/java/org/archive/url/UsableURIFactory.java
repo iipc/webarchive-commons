@@ -18,10 +18,8 @@
  */
 package org.archive.url;
 
-import gnu.inet.encoding.IDNA;
-import gnu.inet.encoding.IDNAException;
-
 import java.io.UnsupportedEncodingException;
+import java.net.IDN;
 import java.util.BitSet;
 import java.util.Locale;
 import java.util.logging.Level;
@@ -594,8 +592,8 @@ public class UsableURIFactory extends URI {
         try {
             // TODO: optimize: only apply when necessary, or
             // keep cache of recent encodings
-            label = IDNA.toASCII(label);
-        } catch (IDNAException e) {
+            label = IDN.toASCII(label, IDN.USE_STD3_ASCII_RULES);
+        } catch (IllegalArgumentException e) {
             if(TextUtils.matches(ACCEPTABLE_ASCII_DOMAIN,label)) {
                 // domain name has ACE prefix, leading/trailing dash, or 
                 // underscore -- but is still a name we wish to tolerate;

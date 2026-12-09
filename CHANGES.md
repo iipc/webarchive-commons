@@ -1,3 +1,15 @@
+3.1.1 (2026-12-09)
+------------------
+
+### Fixes
+
+* `UsableURI` / `UsableURIFactory`: Replace `libidn` with JDK `java.net.IDN` to fix `ArrayIndexOutOfBoundsException` on some non-ASCII hostnames. [#191](https://github.com/iipc/webarchive-commons/pull/191)
+
+### Dependency upgrades
+
+* **junit-jupiter**: 5.14.4 → 5.14.5
+* **libidn**: removed
+
 3.1.0 (2026-11-26)
 ------------------
 

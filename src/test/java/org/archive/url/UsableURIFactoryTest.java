@@ -928,6 +928,11 @@ public class UsableURIFactoryTest {
         String puny3 = "http://xn--fsqu00a.xn--g6w251d/";
         assertEquals(puny3, UsableURIFactory
                 .getInstance(idn3).toString(), "encoding of " + idn3);
+        assertEquals("http://\u4F8B\u5B50.\u6E2C\u8A66/", UsableURIFactory
+                .getInstance(idn3).toUnicodeHostString(), "decoding of " + puny3);
+
+        assertThrows(URIException.class,
+                () -> UsableURIFactory.getInstance("http://\u4E2A\uFFFD\uFFFD.hk/"));
     }
 
 	@Test

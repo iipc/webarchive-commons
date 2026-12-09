@@ -18,11 +18,11 @@
  */
 package org.archive.url;
 
-import gnu.inet.encoding.IDNA;
 import java.io.File;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
+import java.net.IDN;
 import java.net.URI;
 import java.net.URISyntaxException;
 
@@ -294,7 +294,7 @@ implements CharSequence, Serializable {
                     if (_userinfo != null) {
                         buf.append(_userinfo).append('@');
                     }
-                    buf.append(IDNA.toUnicode(getHost()));
+                    buf.append(IDN.toUnicode(getHost()));
                     if (_port >= 0) {
                         buf.append(':').append(_port);
                     }
